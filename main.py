@@ -7,11 +7,8 @@ YES_VALUES: list[str] = ['j', 'ja']
 NO_VALUES: list[str] = ['n', 'nein']
 
 
-def get_yes_no_value(user_input: str,
-                     yes_values: list[str],
+def get_yes_no_value(yes_values: list[str],
                      no_values: list[str]) -> str:
-    input_value = user_input.strip().lower()
-    while input_value not in yes_values and input_value not in no_values:
     """
     Überprüft wiederholend die Benutzereingabe,
     bis ein gültiger Ja-/Nein-Wert eingegeben wird.
@@ -19,19 +16,32 @@ def get_yes_no_value(user_input: str,
     :param no_values: gültige Eingabewerte für "nein"
     :return: validierte Eingabe
     """
+
+    # lower() wandelt den String in Kleinbuchstaben um
+    def format_input() -> str:
+        """
+        Gibt eine formatierte Benutzereingabe zurück
+        """
+        return input().strip().lower()
+
+    formatted_input = format_input()
+    # Führt den Code aus, solange der input-Wert nicht
+    # in einer der beiden Listen enthalten ist
+    while (formatted_input not in yes_values
+           and formatted_input not in no_values):
         # Greift auf das jeweils erste Listenelement zu
         print(f'Bitte gib [{yes_values[0]}] '
               f'oder [{no_values[0]}] ein.')
-        input_value: str = input()
-    return input_value
+        formatted_input = format_input()
+    return formatted_input
 
 
 def answered_yes() -> bool:
-    return get_yes_no_value(
-        input(), YES_VALUES, NO_VALUES) in YES_VALUES
     """
     :return: True bei Eingabe von Ja, False bei Eingabe von Nein
     """
+    return (get_yes_no_value(YES_VALUES, NO_VALUES)
+            in YES_VALUES)
 
 
 def get_positive_float(prompt: str) -> float:
