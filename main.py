@@ -123,41 +123,51 @@ def get_area() -> float:
             break
     return area
 
-# Das Dictionary speichert Raumnamen
-# als Key und Raumflächen als Value
-rooms: dict[str, float] = {}
 
-print('''Hallo! Ich bin Mizu, dein Vermessungsassistent.
+def main() -> None:
+    # Das Dictionary speichert Raumnamen
+    # als Key und Raumflächen als Value
+    rooms: dict[str, float] = {}
+    while True:
+        print('Welchen Raum möchtest du erfassen?')
+        # get_string() gibt die validierte Benutzereingabe zurück
+        room_name: str = get_string()
+        # get_area() gibt die Gesamtfläche zurück
+        room_area: float = get_area()
+        # Speichert ein Key-Value-Pair mit room_name als Key
+        # und room_area als Value im Dictionary
+        rooms[room_name] = room_area
+        print(f'Ich habe folgende Werte gespeichert: '
+              # Gibt den Raumnamen und die formatierte Fläche aus
+              f'{room_name}: {format_float(room_area)} m²')
+        print('Möchtest du einen weiteren Raum erfassen? [j/n]')
+        # Die Schleife wird beendet, wenn der Benutzer Nein eingibt
+        if not answered_yes():
+            break
+
+    print('Übersicht aller Raumflächen:')
+    # rooms.items() gibt alle Key-Value-Pairs des Dictionaries zurück
+    # Entpackt jedes Key-Value-Pair in separate Variablen
+    for key, value in rooms.items():
+        # Gibt den Raumnamen und die formatierte Fläche aus
+        print(f'{key}: {format_float(value)} m²')
+
+    # sum() addiert alle Werte des Dictionaries
+    total_floor_area: float = sum(rooms.values())
+    # Gibt die formatierte Gesamtfläche aus
+    print(f'Gesamtfläche: {format_float(total_floor_area)} m²')
+
+
+# |---------------|
+# | Programmstart |
+# |---------------|
+
+print('''~~^~^~~
+Hallo! Ich bin Mizu, dein Vermessungsassistent.
 Ich unterstütze dich dabei, Raumflächen zu erfassen und zu berechnen.
-Du kannst pro Raum eine oder mehrere Flächen hinzufügen.
-Lass uns loslegen!''')
+Du kannst pro Raum eine oder mehrere Flächen hinzufügen. Legen wir los!''')
 
-while True:
-    print('Welchen Raum möchtest du erfassen?')
-    # get_string() gibt die validierte Benutzereingabe zurück
-    room_name: str = get_string()
-    # get_area() gibt die Gesamtfläche zurück
-    room_area: float = get_area()
-    # Speichert ein Key-Value-Pair mit room_name als Key
-    # und room_area als Value im Dictionary
-    rooms[room_name] = room_area
-    print(f'Ich habe folgende Werte gespeichert: '
-          # Gibt den Raumnamen und die formatierte Fläche aus
-          f'{room_name}: {format_float(room_area)} m²')
-    print('Möchtest du einen weiteren Raum erfassen? [j/n]')
-    # Die Schleife wird beendet, wenn der Benutzer Nein eingibt
-    if not answered_yes():
-        break
+main()
 
-print('Übersicht aller Raumflächen:')
-# rooms.items() gibt alle Key-Value-Pairs des Dictionaries zurück
-# Entpackt jedes Key-Value-Pair in separate Variablen
-for key, value in rooms.items():
-    # Gibt den Raumnamen und die formatierte Fläche aus
-    print(f'{key}: {format_float(value)} m²')
-
-# sum() addiert alle Werte des Dictionaries
-total_floor_area: float = sum(rooms.values())
-Bis bald!''')
-# Gibt die formatierte Gesamtfläche aus
-print(f'Gesamtfläche: {format_float(total_floor_area)} m²')
+print('''Bis bald!
+~~^~^~~''')
