@@ -7,6 +7,26 @@ YES_VALUES: list[str] = ['j', 'ja']
 NO_VALUES: list[str] = ['n', 'nein']
 
 
+def get_string() -> str:
+    """
+    Überprüft wiederholend die Benutzereingabe,
+    bis ein Text eingegeben wird.
+    :return: Formatierter String
+    """
+    # Führt den Code mindestens einmal aus
+    while True:
+        # strip() entfernt Leerzeichen am Anfang und Ende
+        formatted_input = input().strip()
+        # Wenn der Benutzer nichts oder Leerzeichen eingibt,
+        # wird er aufgefordert, einen Namen einzugeben
+        if formatted_input == "":
+            prompt = 'Bitte gib einen Namen ein.'
+            continue
+        # capitalize() wandelt den ersten Buchstaben des Strings in
+        # einen Großbuchstaben um und alle anderen in Kleinbuchstaben
+        return formatted_input.capitalize()
+
+
 def get_yes_no_value(yes_values: list[str],
                      no_values: list[str]) -> str:
     """
@@ -103,7 +123,6 @@ def get_area() -> float:
             break
     return area
 
-
 # Das Dictionary speichert Raumnamen
 # als Key und Raumflächen als Value
 rooms: dict[str, float] = {}
@@ -115,7 +134,8 @@ Lass uns loslegen!''')
 
 while True:
     print('Welchen Raum möchtest du erfassen?')
-    room_name: str = input().capitalize()
+    # get_string() gibt die validierte Benutzereingabe zurück
+    room_name: str = get_string()
     # get_area() gibt die Gesamtfläche zurück
     room_area: float = get_area()
     # Speichert ein Key-Value-Pair mit room_name als Key
