@@ -156,6 +156,10 @@ def main() -> None:
     total_floor_area: float = sum(rooms.values())
     # Gibt die formatierte Gesamtfläche aus
     print(f'Gesamtfläche: {format_float(total_floor_area)} m²')
+    print('Willst du eine neue Einheit erfassen? [j/n]')
+    if answered_yes():
+        # Führt das Programm ohne Begrüßungstext erneut aus
+        main()
 
 
 # |---------------|
