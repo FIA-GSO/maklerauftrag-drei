@@ -1,4 +1,9 @@
-﻿YES_VALUES: list[str] = ['j', 'ja']
+﻿# Die Datei enthält Typ-Annotationen, um den Code
+# lesbarer zu machen und Fehler zu vermeiden.
+
+# Gültige Eingabewerte als Konstanten, damit sie nicht
+# bei jedem Funktionsaufruf neu erstellt werden
+YES_VALUES: list[str] = ['j', 'ja']
 NO_VALUES: list[str] = ['n', 'nein']
 
 
@@ -7,6 +12,14 @@ def get_yes_no_value(user_input: str,
                      no_values: list[str]) -> str:
     input_value = user_input.strip().lower()
     while input_value not in yes_values and input_value not in no_values:
+    """
+    Überprüft wiederholend die Benutzereingabe,
+    bis ein gültiger Ja-/Nein-Wert eingegeben wird.
+    :param yes_values: gültige Eingabewerte für "ja"
+    :param no_values: gültige Eingabewerte für "nein"
+    :return: validierte Eingabe
+    """
+        # Greift auf das jeweils erste Listenelement zu
         print(f'Bitte gib [{yes_values[0]}] '
               f'oder [{no_values[0]}] ein.')
         input_value: str = input()
@@ -16,16 +29,31 @@ def get_yes_no_value(user_input: str,
 def answered_yes() -> bool:
     return get_yes_no_value(
         input(), YES_VALUES, NO_VALUES) in YES_VALUES
+    """
+    :return: True bei Eingabe von Ja, False bei Eingabe von Nein
+    """
 
 
-def get_positive_float(question: str) -> float:
+def get_positive_float(prompt: str) -> float:
+    """
+    Überprüft wiederholend die Benutzereingabe,
+    bis eine gültige positive Zahl eingegeben wird.
+    :param prompt: Eingabeaufforderung
+    :return: positive Gleitkommazahl
+    """
     while True:
-        cleaned_input = input(question).strip()
+        cleaned_input = input(prompt).strip()
         try:
+            # Ersetzt das Komma durch einen Punkt und
+            # konvertiert das Ergebnis in einen Float
             input_value: float = float(cleaned_input.replace(',', '.'))
         except ValueError:
+            # Wenn der Input nicht in einen Float konvertiert
+            # werden kann, wird eine Fehlermeldung ausgegeben
             print('Bitte gib eine Zahl ein.')
+            # Führt die Schleife erneut aus
             continue
+        # Prüft, ob der Input positiv ist
         if input_value <= 0:
             print('Bitte gib eine Zahl ein, die größer als 0 ist.')
             continue
@@ -33,24 +61,41 @@ def get_positive_float(question: str) -> float:
 
 
 def format_float(float_value: float) -> str:
+    """
+    Formatiert eine Gleitkommazahl mit zwei
+    Nachkommastellen und Komma als Trennzeichen
+    :param float_value: Gleitkommazahl
+    :return: formatierter String
+    """
+    # .2f rundet auf zwei Nachkommastellen,
+    # .replace() ersetzt den Punkt durch ein Komma
     return f'{float_value:.2f}'.replace('.', ',')
 
 
 def get_area() -> float:
+    """
+    Erfasst Länge und Breite von einer oder mehreren
+    Teilflächen und berechnet daraus die Gesamtfläche
+    :return: Gesamtfläche
+    """
     print('Beginnen wir mit der ersten Teilfläche.')
+    # Variable, um die Teilflächen zu addieren
     area: float = 0
     while True:
         length: float = get_positive_float('Länge in m: ')
         width: float = get_positive_float('Breite in m: ')
+        # Teilfläche berechnen und zur Gesamtfläche addieren
         area += length * width
         print('Ich habe die Fläche erfasst.')
+        # Die Schleife wird beendet, wenn der Benutzer Nein eingibt
         print('Willst du eine weitere Teilfläche hinzufügen? [j/n]')
         if not answered_yes():
             break
     return area
 
 
-is_adding_room: bool = True
+# Das Dictionary speichert Raumnamen
+# als Key und Raumflächen als Value
 rooms: dict[str, float] = {}
 
 print('''Hallo! Ich bin Mizu, dein Vermessungsassistent.
@@ -61,17 +106,28 @@ Lass uns loslegen!''')
 while True:
     print('Welchen Raum möchtest du erfassen?')
     room_name: str = input().capitalize()
+    # get_area() gibt die Gesamtfläche zurück
     room_area: float = get_area()
+    # Speichert ein Key-Value-Pair mit room_name als Key
+    # und room_area als Value im Dictionary
     rooms[room_name] = room_area
-    print(f'Ich habe folgende Werte gespeichert: {room_name}: {format_float(room_area)} m²')
+    print(f'Ich habe folgende Werte gespeichert: '
+          # Gibt den Raumnamen und die formatierte Fläche aus
+          f'{room_name}: {format_float(room_area)} m²')
     print('Möchtest du einen weiteren Raum erfassen? [j/n]')
-    if answered_yes():
+    # Die Schleife wird beendet, wenn der Benutzer Nein eingibt
+    if not answered_yes():
         break
 
 print('Übersicht aller Raumflächen:')
+# rooms.items() gibt alle Key-Value-Pairs des Dictionaries zurück
+# Entpackt jedes Key-Value-Pair in separate Variablen
 for key, value in rooms.items():
+    # Gibt den Raumnamen und die formatierte Fläche aus
     print(f'{key}: {format_float(value)} m²')
 
+# sum() addiert alle Werte des Dictionaries
 total_floor_area: float = sum(rooms.values())
-print(f'''Die Gesamtfläche beträgt {format_float(total_floor_area)} m²
 Bis bald!''')
+# Gibt die formatierte Gesamtfläche aus
+print(f'Gesamtfläche: {format_float(total_floor_area)} m²')
